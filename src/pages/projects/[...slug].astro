@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects', ({ data }) => !data.draft);
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+const { title, blurb, stack, status, repo, demo } = project.data;
+---
+
+<Base title={title} description={blurb}>
+  <a class="back" href="/projects">← all projects</a>
+
+  <article>
+    <header style="margin-bottom:34px">
+      <div class="card-head" style="margin-bottom:12px">
+        <h1 style="font-size:clamp(1.8rem,4.5vw,2.4rem)">{title}</h1>
+        <span class="status" data-s={status}>{status}</span>
+      </div>
+      <p class="lede">{blurb}</p>
+
+      {stack.length > 0 && (
+        <div class="tags" style="margin-top:18px">
+          {stack.map((s) => <span class="tag">{s}</span>)}
+        </div>
+      )}
+
+      {(repo || demo) && (
+        <div class="cta-row" style="margin-top:22px">
+          {demo && <a class="btn btn-primary" href={demo} target="_blank" rel="noopener">Live demo</a>}
+          {repo && <a class="btn" href={repo} target="_blank" rel="noopener">Source</a>}
+        </div>
+      )}
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</Base>

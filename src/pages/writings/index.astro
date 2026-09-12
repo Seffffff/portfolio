@@ -1,0 +1,67 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const all = await getCollection('writings');
+
+const posts = all
+  .filter((p) => !p.data.draft && p.id !== '_template')
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const planned = all
+  .filter((p) => p.data.draft && p.id !== '_template')
+  .sort((a, b) => a.data.title.localeCompare(b.data.title));
+
+const fmt = (d: Date) =>
+  d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+---
+
+<Base title="Writings" description="Notes on things I've built, broken, and figured out.">
+  <section>
+    <p class="eyebrow">Writings</p>
+    <h1>Notes &amp; write-ups</h1>
+    <p class="lede" style="margin-top:14px">
+      Things I've figured out, usually the hard way. No schedule, no theme —
+      just whatever I felt like writing down.
+    </p>
+  </section>
+
+  <section>
+    {posts.length === 0 ? (
+      <p class="lede">Nothing published yet.</p>
+    ) : (
+      <ul class="post-list">
+        {posts.map((post) => (
+          <li>
+            <a href={`/writings/${post.id}`}>
+              <time datetime={post.data.date.toISOString()}>{fmt(post.data.date)}</time>
+              <span class="post-title">{post.data.title}</span>
+              {post.data.blurb && <span class="post-blurb">{post.data.blurb}</span>}
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </section>
+
+  {planned.length > 0 && (
+    <section>
+      <h2>In the pipeline</h2>
+      <p class="lede" style="margin-bottom:24px; font-size:1rem">
+        Drafted, not written. Mostly tangents I kept hitting while building
+        the things on the projects page.
+      </p>
+      <ul class="post-list planned">
+        {planned.map((post) => (
+          <li>
+            <div>
+              <span class="post-when">soon</span>
+              <span class="post-title">{post.data.title}</span>
+              {post.data.blurb && <span class="post-blurb">{post.data.blurb}</span>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+</Base>
