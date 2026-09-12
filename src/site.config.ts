@@ -4,7 +4,7 @@
  */
 export const SITE = {
   name: 'Seth Spaulding',
-  role: 'Software, Data, and Quality Engineer',
+  role: 'Software/Data/Quality Engineer',
   location: 'Brooklyn, NY',
   email: 'sethspaulding912@gmail.com',
   github: 'https://github.com/Seffffff',
@@ -19,10 +19,10 @@ export const SITE = {
 
   // Short intro paragraph on the home page.
   intro: `I currently work as a Data Labeling Analyst at Meta. I evaluate and analyze LLM training data and
-    utilize Python and SQL to turn messy data into things information people can make
+    utilize Python and SQL to turn messy data into information people can make
     decisions from. Before that I was a Remediation Engineer at GE Aerospace and a QA Analyst at Enact Mortgage Insurance.
-    Outside of work, I build things that scratch my own itches — TuneScope, a
-    homelab that runs my house, and electric guitars that I build. I also write about my work and hobbies on this site. 
+    Outside of work, I build things that scratch my own itches — TuneScope (an analyzation tool for musicians), a
+    homelab network, and my recent hobby of building guitars. I also write about my work and hobbies on this site. 
     You can find me on GitHub and LinkedIn.`,
 
   nav: [
