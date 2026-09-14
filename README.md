@@ -1,11 +1,15 @@
 # Portfolio
-## spaulding.website
-Personal site built with [Astro](https://astro.build). Static output, no framework
-runtime shipped to the browser.
 
-## Run it
+My personal site, live at **[spaulding.website](https://spaulding.website)**.
 
+Built with [Astro](https://astro.build) — static output, no framework runtime
+shipped to the browser.
+
+## Getting started
+
+```bash
 npm install
-npm run dev        # http://localhost:4321
-npm run build      # static output -> dist/
-npm run preview    # serve the built site locally
+npm run dev
+```
+
+The dev server runs at [localhost:4321](http://localhost:4321).
