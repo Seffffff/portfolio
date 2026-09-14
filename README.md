@@ -2,8 +2,7 @@
 
 My personal site, live at **[spaulding.website](https://spaulding.website)**.
 
-Built with [Astro](https://astro.build) — static output, no framework runtime
-shipped to the browser.
+Built with [Astro](https://astro.build)
 
 ## Getting started
 
