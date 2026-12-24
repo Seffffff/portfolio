@@ -1,10 +1,11 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { getCollection, render } from 'astro:content';
+import PiPair from '../../components/PiPair.astro';
+import { render } from 'astro:content';
+import { getProjects } from '../../data/content';
 
 export async function getStaticPaths() {
-  const projects = await getCollection('projects', ({ data }) => !data.draft);
-  return projects.map((project) => ({
+  return (await getProjects()).map((project) => ({
     params: { slug: project.id },
     props: { project },
   }));
@@ -12,36 +13,39 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props;
 const { Content } = await render(project);
-const { title, blurb, stack, status, repo, demo } = project.data;
+const { title, blurb, stack, repo, demo, cover, coverAlt } = project.data;
 ---
 
 <Base title={title} description={blurb}>
-  <a class="back" href="/projects">← all projects</a>
-
-  <article>
-    <header style="margin-bottom:34px">
-      <div class="card-head" style="margin-bottom:12px">
-        <h1 style="font-size:clamp(1.8rem,4.5vw,2.4rem)">{title}</h1>
-        <span class="status" data-s={status}>{status}</span>
-      </div>
-      <p class="lede">{blurb}</p>
-
-      {stack.length > 0 && (
-        <div class="tags" style="margin-top:18px">
-          {stack.map((s) => <span class="tag">{s}</span>)}
-        </div>
-      )}
-
+  <article class="wrap">
+    <header>
+      <h1>{title}</h1>
+      <p class="lead">{blurb}</p>
+      {stack.length > 0 && <p class="stack">Built with {stack.join(', ')}.</p>}
       {(repo || demo) && (
-        <div class="cta-row" style="margin-top:22px">
-          {demo && <a class="btn btn-primary" href={demo} target="_blank" rel="noopener">Live demo</a>}
-          {repo && <a class="btn" href={repo} target="_blank" rel="noopener">Source</a>}
+        <div class="links">
+          {demo && <a class="btn" href={demo}>Try it</a>}
+          {repo && <a class="btn" href={repo}>Read the code on GitHub</a>}
         </div>
       )}
     </header>
+
+    <div class="visual">
+      {cover && <img src={cover} alt={coverAlt ?? ''} />}
+      {project.id === 'homelab' && <PiPair />}
+    </div>
 
     <div class="prose">
       <Content />
     </div>
   </article>
 </Base>
+
+<style>
+  header { max-width: 760px; }
+  .lead { margin-top: 16px; }
+  .stack { margin-top: 10px; color: var(--ink-soft); }
+  .links { margin-top: 22px; }
+  .visual { max-width: 900px; margin: 40px 0 48px; }
+  .visual img { border-radius: 6px; }
+</style>

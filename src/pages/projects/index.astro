@@ -1,26 +1,23 @@
 ---
 import Base from '../../layouts/Base.astro';
-import ProjectCard from '../../components/ProjectCard.astro';
-import { getCollection } from 'astro:content';
+import ProjectRow from '../../components/ProjectRow.astro';
+import WorkStories from '../../components/WorkStories.astro';
+import { getProjects } from '../../data/content';
 
-const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(
-  (a, b) => a.data.order - b.data.order
-);
+const projects = await getProjects();
 ---
 
-<Base title="Projects" description="Things I've built — music analysis tooling, self-hosted infrastructure, and more.">
-  <section>
-    <p class="eyebrow">Projects</p>
+<Base title="Projects" description="Things Seth Spaulding has built: music analysis tooling, self-hosted infrastructure, and more.">
+  <section class="wrap">
     <h1>Projects</h1>
-    <p class="lede" style="margin-top:14px">
+    <p class="lead" style="margin-top:16px">
       Mostly backend and infrastructure work. Each one started as something I
       actually wanted to exist.
     </p>
-  </section>
-
-  <section>
-    <div class="card-grid">
-      {projects.map((p) => <ProjectCard project={p} />)}
+    <div style="margin-top:56px">
+      {projects.map((p) => <ProjectRow project={p} />)}
     </div>
   </section>
+
+  <WorkStories />
 </Base>

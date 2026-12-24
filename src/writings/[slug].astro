@@ -1,41 +1,37 @@
 ---
-import Base from '../../layouts/Base.astro';
+import Base from '../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
+import { PREVIEW } from '../data/content';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('writings', ({ data }) => !data.draft);
-  return posts.map((post) => ({
-    params: { slug: post.id },
-    props: { post },
-  }));
+  const posts = await getCollection(
+    'writings',
+    ({ id, data }) => id !== '_template' && (PREVIEW || !data.draft)
+  );
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
 }
 
 const { post } = Astro.props;
 const { Content } = await render(post);
-const { title, blurb, date, tags } = post.data;
+const { title, blurb, date, draft } = post.data;
 
 const fmt = date.toLocaleDateString('en-US', {
   year: 'numeric',
   month: 'long',
   day: 'numeric',
+  timeZone: 'UTC',
 });
 ---
 
 <Base title={title} description={blurb ?? title}>
-  <a class="back" href="/writings">← all writings</a>
-
-  <article>
-    <header style="margin-bottom:34px">
-      <time class="eyebrow" datetime={date.toISOString()}>{fmt}</time>
-      <h1 style="font-size:clamp(1.8rem,4.5vw,2.4rem)">{title}</h1>
-      {blurb && <p class="lede" style="margin-top:12px">{blurb}</p>}
-      {tags.length > 0 && (
-        <div class="tags" style="margin-top:18px">
-          {tags.map((t) => <span class="tag">{t}</span>)}
-        </div>
-      )}
+  <article class="wrap">
+    <header style="max-width:760px; margin-bottom:40px">
+      <h1 style="font-size:clamp(2rem,5vw,3.25rem)">{title}</h1>
+      {blurb && <p class="lead" style="margin-top:14px">{blurb}</p>}
+      <p style="margin-top:12px; color:var(--ink-soft)">
+        {draft ? <span class="draft-flag">Draft, only you can see this</span> : <time datetime={date.toISOString()}>{fmt}</time>}
+      </p>
     </header>
-
     <div class="prose">
       <Content />
     </div>

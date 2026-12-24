@@ -8,11 +8,24 @@ const projects = defineCollection({
     blurb: z.string(),
     // lower numbers sort first on the projects page
     order: z.number().default(99),
-    status: z.enum(['active', 'shipped', 'ongoing', 'wip']).default('active'),
     stack: z.array(z.string()).default([]),
     repo: z.string().optional(),
     demo: z.string().optional(),
+    // image next to the project on the home and projects pages
     cover: z.string().optional(),
+    coverAlt: z.string().optional(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+// Bigger things done at a job. Drafts only show in `npm run dev`.
+const work = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/work' }),
+  schema: z.object({
+    title: z.string(),
+    org: z.string(),
+    when: z.string(),
+    order: z.number().default(99),
     draft: z.boolean().default(false),
   }),
 });
@@ -29,4 +42,4 @@ const writings = defineCollection({
   }),
 });
 
-export const collections = { projects, writings };
+export const collections = { projects, work, writings };

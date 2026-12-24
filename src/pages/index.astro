@@ -1,37 +1,40 @@
 ---
 import Base from '../layouts/Base.astro';
-import ProjectCard from '../components/ProjectCard.astro';
+import Neck from '../components/Neck.astro';
+import ProjectRow from '../components/ProjectRow.astro';
+import WorkStories from '../components/WorkStories.astro';
 import { SITE } from '../site.config';
-import { getCollection } from 'astro:content';
+import { getProjects } from '../data/content';
 
-const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(
-  (a, b) => a.data.order - b.data.order
-);
-const featured = projects.slice(0, 3);
+const projects = (await getProjects()).slice(0, 3);
 ---
 
 <Base>
-  <section class="hero">
-    <p class="eyebrow">{SITE.role} · {SITE.location}</p>
+  <section class="wrap hero">
     <h1>Hi, I'm Seth.</h1>
-    <p class="hero-tag acc">{SITE.tagline}</p>
-    <p class="lede">{SITE.intro}</p>
-    <div class="cta-row">
-      <a class="btn btn-primary" href="/projects">See my projects</a>
-      <a class="btn" href="/resume">Resume</a>
-      <a class="btn" href={`mailto:${SITE.email}`}>Get in touch</a>
+    <div class="intro">
+      {SITE.intro.map((p) => <p class="lead">{p}</p>)}
     </div>
   </section>
 
-  <section>
-    <h2>Highlighted projects</h2>
-    <div class="card-grid">
-      {featured.map((p) => <ProjectCard project={p} />)}
+  <Neck />
+
+  <section class="wrap band">
+    <h2>Things I've built</h2>
+    <div class="rows">
+      {projects.map((p) => <ProjectRow project={p} />)}
     </div>
-    {projects.length > featured.length && (
-      <p style="margin-top:18px">
-        <a class="btn" href="/projects">All projects →</a>
-      </p>
-    )}
   </section>
+
+  <WorkStories />
 </Base>
+
+<style>
+  .hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px 44px; align-items: start; padding-top: 24px; }
+  .hero h1 { font-size: clamp(2.75rem, 7.4vw, 5.5rem); line-height: 0.95; }
+  .intro p + p { margin-top: 0.8em; }
+  .rows { margin-top: 32px; }
+  @media (max-width: 820px) {
+    .hero { grid-template-columns: 1fr; padding-top: 12px; }
+  }
+</style>

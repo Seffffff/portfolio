@@ -1,0 +1,34 @@
+---
+/** What runs on which Pi. Edit the two lists when something moves. */
+const pis = [
+  { name: 'MrPiPi', job: 'runs the house', runs: ['Home Assistant', 'pi-hole', 'Grocy', 'Uptime Kuma', 'Piper and Whisper voice', 'Touchscreen panel'] },
+  { name: 'pi-nappleXpress', job: 'runs the media', runs: ['Jellyfin', 'ErsatzTV', 'Uptime Kuma', 'The drives with the library'] },
+];
+---
+
+<div class="pis" role="group" aria-label="What runs on each Raspberry Pi">
+  {pis.map((pi) => (
+    <div class="pi">
+      <p class="name">{pi.name}</p>
+      <p class="job">{pi.job}</p>
+      <ul>{pi.runs.map((r) => <li>{r}</li>)}</ul>
+    </div>
+  ))}
+  <p class="link">1GB of RAM each, reachable from anywhere over Tailscale.</p>
+</div>
+
+<style>
+  .pis { display: grid; grid-template-columns: 1fr 1fr; background: var(--guard); border-radius: 6px; padding: 26px 28px 20px; column-gap: 28px; }
+  .pi + .pi { border-left: 2px solid var(--page); padding-left: 28px; }
+  .name { font-weight: 850; font-size: 1.1875rem; font-variation-settings: 'CASL' 1; overflow-wrap: anywhere; }
+  .job { color: var(--ink-soft); margin: 0 0 12px; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { padding: 5px 0; line-height: 1.35; }
+  .link { grid-column: 1 / -1; max-width: none; margin: 16px 0 0; padding-top: 14px; border-top: 2px solid var(--page); color: var(--ink-soft); font-size: 0.9375rem; }
+  @media (max-width: 480px) {
+    .pis { padding: 20px 18px 16px; column-gap: 16px; }
+    .pi + .pi { padding-left: 16px; }
+    .name { font-size: 1.0625rem; }
+    li { font-size: 0.9375rem; }
+  }
+</style>

@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { SITE } from '../site.config';
+import { SHOW_WRITINGS } from '../data/content';
 
 interface Props {
   title?: string;
@@ -8,10 +9,11 @@ interface Props {
 }
 
 const { title, description = SITE.description } = Astro.props;
-const pageTitle = title ? `${title} — ${SITE.name}` : `${SITE.name} — ${SITE.role}`;
+const pageTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} | ${SITE.role}`;
 const path = Astro.url.pathname;
-const isCurrent = (href: string) =>
-  href === '/' ? path === '/' : path.startsWith(href);
+const canonical = new URL(path.replace(/(.)\/$/, '$1'), Astro.site);
+const ogImage = new URL('/og.png', Astro.site);
+const nav = SITE.nav.filter((item) => item.href !== '/writings' || SHOW_WRITINGS);
 ---
 
 <!doctype html>
@@ -21,28 +23,28 @@ const isCurrent = (href: string) =>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
+    <meta name="theme-color" content="#b9d6dd" />
+    <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/recursive.woff2" as="font" type="font/woff2" crossorigin />
 
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;650;750;800&family=JetBrains+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
   </head>
 
   <body>
     <header class="site-header">
       <div class="wrap">
-        <a href="/" class="brand">{SITE.name.toUpperCase()}</a>
-        <nav class="site-nav">
-          {SITE.nav.map((item) => (
-            <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+        <a href="/" class="brand">{SITE.name}</a>
+        <nav class="site-nav" aria-label="Main">
+          {nav.map((item) => (
+            <a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>
               {item.label}
             </a>
           ))}
@@ -51,18 +53,16 @@ const isCurrent = (href: string) =>
     </header>
 
     <main>
-      <div class="wrap">
-        <slot />
-      </div>
+      <slot />
     </main>
 
     <footer class="site-footer">
       <div class="wrap">
-        <span>© {new Date().getFullYear()} {SITE.name}</span>
-        <div class="foot-links">
-          <a href={`mailto:${SITE.email}`}>email</a>
-          <a href={SITE.github} target="_blank" rel="noopener">github</a>
-          <a href={SITE.linkedin} target="_blank" rel="noopener">linkedin</a>
+        <a class="mail" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        <div class="links">
+          <a href={SITE.github}>GitHub</a>
+          <a href={SITE.linkedin}>LinkedIn</a>
+          <span>{SITE.location}</span>
         </div>
       </div>
     </footer>

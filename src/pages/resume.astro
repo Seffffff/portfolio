@@ -1,22 +1,27 @@
 ---
+import fs from 'node:fs';
 import Base from '../layouts/Base.astro';
 import { SITE } from '../site.config';
+import { roles, freelance, earlier, when } from '../data/career';
+
+// The button appears once the file exists at public/seth-spaulding-resume.pdf
+const hasPdf = fs.existsSync('public/seth-spaulding-resume.pdf');
 
 const skills = [
   {
-    label: 'Programming & Tools',
+    label: 'Programming and tools',
     items: 'Python, JavaScript, Java, C#, HTML/CSS, Git, ReactJS, Postman, Selenium, Agile, JIRA',
   },
   {
-    label: 'Data Analysis & Engineering',
+    label: 'Data analysis and engineering',
     items: 'Data cleaning & normalization, exploratory data analysis (EDA), Pandas, NumPy, SQL (analytical queries, aggregation), ETL pipelines, JSON parsing/transformation, metric & KPI design, scoring frameworks, audio analysis algorithms, database design',
   },
   {
-    label: 'AI & Model Evaluation',
+    label: 'AI and model evaluation',
     items: 'Vendor data evaluation, LLM output analysis, training data curation, preference/rating analysis, comparative analysis (A/B testing, pairwise/pointwise model data)',
   },
   {
-    label: 'Visualization & Reporting',
+    label: 'Visualization and reporting',
     items: 'Dashboard development, Excel, analytical reporting, technical writing, metrics/performance tracking, stakeholder reporting',
   },
   {
@@ -25,173 +30,87 @@ const skills = [
   },
 ];
 
-const roles = [
-  {
-    title: 'Data Labeling Analyst II',
-    org: 'Meta',
-    via: 'via Tundra Technical Solutions',
-    when: 'Sep 2024 – Present',
-    where: 'New York, NY (Remote)',
-    bullets: [
-      "Evaluated and refined 1,500+ LLM coding responses for instruction-following, accuracy, and logical correctness, improving data quality for Meta's LLaMA models",
-      'Authored technical documentation analyzing model behavior, output validity, and API data integrity, enabling data-driven evaluation and quality tracking over time',
-      'Parsed, cleaned, and analyzed large-scale JSON model data using Python within ETL workflows to support evaluation frameworks for internal reporting and dashboards',
-      'Built Python and SQL automation scripts supporting ad-hoc analysis and recurring reporting, reducing hours of manual data review per dataset',
-      'Acted as liaison between engineering, vendors, and non-technical teams by translating business needs into queries, scripts, and repeatable data workflows',
-      'Troubleshot onboarding and data access issues for 50+ annotators, tracking progress and coordinating resolutions to maintain delivery timelines',
-    ],
-  },
-  {
-    title: 'Remediation Engineer',
-    org: 'GE Aerospace',
-    via: 'via Sogeti USA',
-    when: 'Sep 2021 – Oct 2023',
-    where: 'Cincinnati, OH (Remote)',
-    bullets: [
-      'Analyzed security and system data across 15+ applications, identifying 1,000+ vulnerabilities and prioritizing remediation using impact metrics',
-      'Designed and implemented a new remediation/development workflow for incoming security projects, expanding the team from 2 to 6 developers; the process was deemed successful and expanded company-wide',
-      'Communicated technical findings and risk metrics to engineers and non-technical stakeholders, enabling data-driven decisions',
-      "Earned Sogeti's Delivery Excellence Award for standout remediation work, cross-team support, and workflow development; nominated by GE Aerospace",
-    ],
-  },
-  {
-    title: 'Quality Assurance Analyst',
-    org: 'Enact Mortgage Insurance',
-    via: 'via Tata Consultancy Services',
-    when: 'Jun 2019 – Jun 2021',
-    where: 'Raleigh, NC',
-    bullets: [
-      'Led QA efforts for the Systems Integrations team, collaborating with developers and stakeholders to validate system behavior and data flows',
-      'Executed and documented validation testing across APIs and integrated systems, ensuring data accuracy and consistency prior to and during production releases',
-    ],
-  },
-];
-
-const freelance = [
-  {
-    title: 'Data Annotator',
-    org: 'DataAnnotation',
-    when: 'Mar 2024 – Sep 2024',
-    note: 'Analyzed, corrected, and tested language model outputs on coding and technical concepts — math, logic gates, data structures.',
-  },
-  {
-    title: 'Data Annotator',
-    org: 'Outlier AI',
-    when: 'Mar 2024 – Sep 2024',
-    note: 'Reviewed and annotated model output on programming, data structures, calculus, and general knowledge — verifying webpage summarizations and multi-step math reasoning.',
-  },
-  {
-    title: 'Data Generator',
-    org: "Amazon Mechanical Turk",
-    when: 'Jun 2024 – Sep 2024',
-    note: 'Authored original coding problems and matching test-case sets for model training data.',
-  },
-];
-
-const earlier = [
-  {
-    title: 'Software Development Intern',
-    org: 'AvidXchange',
-    when: 'Jun 2018 – Aug 2018',
-    note: 'Cashflow Management team — shipped new features, fixed defects, and improved user interfaces.',
-  },
-  {
-    title: 'Data Analyst Intern',
-    org: 'PMMC',
-    when: 'Feb 2018 – May 2018',
-    note: 'Wrote SQL to manage, analyze, and present client data; maintained databases and reporting accuracy.',
-  },
-
+const groups = [
+  { id: 'full-time', heading: 'Full-time roles', jobs: roles },
+  { id: 'freelance', heading: 'Freelance roles', jobs: freelance },
+  { id: 'early-career', heading: 'Early career', jobs: earlier },
 ];
 ---
 
-<Base title="Resume" description="Seth Spaulding — software and data engineer. Experience at Meta, GE Aerospace, and Enact Mortgage Insurance.">
-  <section>
-    <p class="eyebrow">Resume</p>
-    <h1>Seth Spaulding</h1>
-    <p class="lede" style="margin-top:12px">
-      {SITE.role} · {SITE.location}
-    </p>
-    <div class="cta-row" style="margin-top:22px">
-      <a class="btn btn-primary" href={`mailto:${SITE.email}`}>Email me</a>
-      <a class="btn" href={SITE.linkedin} target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href={SITE.github} target="_blank" rel="noopener">GitHub</a>
-      {/* Drop your PDF at public/seth-spaulding-resume.pdf to enable this */}
-      <a class="btn" href="/seth-spaulding-resume.pdf" download>Download PDF</a>
+<Base title="Resume" description="Seth Spaulding, software and data engineer. Experience at Meta, GE Aerospace, and Enact Mortgage Insurance.">
+  <div class="wrap">
+    <h1>Resume</h1>
+    <p class="lead" style="margin-top:14px">{SITE.role} in {SITE.location}</p>
+    <div class="links" style="margin-top:22px">
+      {hasPdf && <a class="btn" href="/seth-spaulding-resume.pdf" download>Download PDF</a>}
+      <a href={`mailto:${SITE.email}`}>Email me</a>
+      <a href={SITE.linkedin}>LinkedIn</a>
+      <a href={SITE.github}>GitHub</a>
     </div>
-  </section>
 
-  <section>
-    <h2>Full Time Roles</h2>
-    {roles.map((r) => (
-      <div class="role">
-        <div class="role-head">
-          <h3>{r.title}</h3>
-          <span class="role-when">{r.when}</span>
-        </div>
-        <p class="role-org">
-          {r.org}
-          {r.via && <span> {r.via}</span>}
-          <span> · {r.where}</span>
-        </p>
-        <ul>
-          {r.bullets.map((b) => <li>{b}</li>)}
-        </ul>
-      </div>
+    {groups.map((g) => (
+      <section id={g.id}>
+        <h2>{g.heading}</h2>
+        {g.jobs.map((j) => (
+          <div class="job" id={j.id}>
+            <p class="when">{when(j)}</p>
+            <div>
+              <h3>{j.title}, {j.org}</h3>
+              {(j.via || j.where) && <p class="where">{[j.via, j.where].filter(Boolean).join(', ')}</p>}
+              {j.bullets && <ul>{j.bullets.map((b) => <li>{b}</li>)}</ul>}
+              {j.note && <p class="note">{j.note}</p>}
+            </div>
+          </div>
+        ))}
+      </section>
     ))}
-  </section>
 
-  <section>
-    <h2>Freelance Roles</h2>
-    {freelance.map((r) => (
-      <div class="role-compact">
-        <div class="role-head">
-          <h3>{r.title}</h3>
-          <span class="role-when">{r.when}</span>
+    <section id="education">
+      <h2>Education</h2>
+      <div class="job">
+        <p class="when">May 2019</p>
+        <div>
+          <h3>B.S. Computer Science, University of North Carolina at Charlotte</h3>
+          <p class="where">Concentrations in Cybersecurity and Psychology</p>
         </div>
-        <p class="role-org">{r.org}</p>
-        <p class="role-note">{r.note}</p>
       </div>
-    ))}
-  </section>
+    </section>
 
-  <section>
-    <h2>Early Career</h2>
-    {earlier.map((r) => (
-      <div class="role-compact">
-        <div class="role-head">
-          <h3>{r.title}</h3>
-          <span class="role-when">{r.when}</span>
-        </div>
-        <p class="role-org">{r.org}</p>
-        <p class="role-note">{r.note}</p>
-      </div>
-    ))}
-  </section>
-
-  <section>
-    <h2>Skills</h2>
-    <dl>
-      {skills.map((s) => (
-        <div class="skill-block">
-          <dt>{s.label}</dt>
-          <dd>{s.items}</dd>
-        </div>
-      ))}
-    </dl>
-  </section>
-
-  <section>
-    <h2>Education</h2>
-    <div class="role">
-      <div class="role-head">
-        <h3>B.S. Computer Science</h3>
-        <span class="role-when">May 2019</span>
-      </div>
-      <p class="role-org">
-        University of North Carolina at Charlotte
-        <span> · Concentrations in Cybersecurity & Psychology</span>
-      </p>
-    </div>
-  </section>
+    <section id="skills">
+      <h2>Skills</h2>
+      <dl>
+        {skills.map((s) => (
+          <div class="job">
+            <dt>{s.label}</dt>
+            <dd>{s.items}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  </div>
 </Base>
+
+<style>
+  section { margin-top: 64px; }
+  h2 { margin-bottom: 20px; }
+  .job { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 6px 32px; padding: 20px 0; border-top: 2px solid var(--line); scroll-margin-top: 16px; }
+  .job:target { box-shadow: -12px 0 0 var(--page), -18px 0 0 var(--tort); }
+  .when { font-variant-numeric: tabular-nums; }
+  .where { color: var(--ink-soft); margin-top: 2px; }
+  ul { margin: 12px 0 0; padding-left: 1.1em; max-width: 72ch; }
+  li + li { margin-top: 7px; }
+  .note { margin-top: 6px; }
+  dl { margin: 0; }
+  dt { font-weight: 800; line-height: 1.35; }
+  dd { margin: 0; max-width: 72ch; }
+  @media (max-width: 820px) {
+    section { margin-top: 48px; }
+    .job { grid-template-columns: 1fr; }
+    .when { color: var(--ink-soft); }
+  }
+  @media print {
+    .links { display: none; }
+    section { margin-top: 24px; }
+    .job { break-inside: avoid; }
+  }
+</style>
