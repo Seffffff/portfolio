@@ -1,5 +1,6 @@
 ---
 import Analytics from '@vercel/analytics/astro';
+import SpeedInsights from '@vercel/speed-insights/astro';
 import '../styles/global.css';
 import { SITE } from '../site.config';
 import { SHOW_WRITINGS } from '../data/content';
@@ -39,6 +40,7 @@ const nav = SITE.nav.filter((item) => item.href !== '/writings' || SHOW_WRITINGS
     <meta name="twitter:card" content="summary_large_image" />
 
     <Analytics />
+    <SpeedInsights />
   </head>
 
   <body>
