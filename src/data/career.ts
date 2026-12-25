@@ -42,12 +42,12 @@ export const roles: Job[] = [
     string: 'ai',
     // Written as result first, then how: "Did X, measured by Y, by doing Z".
     bullets: [
-      'Enabled non-technical teams to get automated insights by building 10+ Python pipelines and tools that turn their requests into data models, validation checks, and analytics',
+      'Enabled non-technical teams to get automated insights on a wide range of topics by coding 10+ Python pipelines and tools from scratch, including databases, ETL, KPI calculations, and linked dashboards',
       'Made Excel and nested JSON data queryable in SQL by building end-to-end Python pipelines that ingest, clean, and normalize it, then load it into Hive tables for reporting',
       'Cut manual review for 30+ reviewers down to flagged anomalies by automating checks for duplicates, missing values, malformed records, and invalid conversation logic',
       "Improve the quality of vendor data used to train Meta's models by analyzing it, running automated checks, and reporting back to vendors on what to fix",
       'Informed quality and staffing decisions across 10+ projects by turning operational data into handling-time, failure-rate, and calibration metrics for 50+ reviewers',
-      'Shaped vendor comparisons and workflow decisions by evaluating 1,500+ LLM coding responses and AI-agent tool-use scenarios and presenting the findings',
+      'Shaped vendor comparisons and workflow decisions by evaluating 1,500+ LLM coding responses and AI-agent scenarios for instruction following, prompt understanding, test cases, and code quality',
       'Kept delivery on schedule by onboarding annotators, tracking their progress, and resolving access and IT issues for a group of 50+',
     ],
   },
@@ -217,7 +217,7 @@ export const notes: Note[] = [
     kind: 'side',
     title: 'Data Annotator',
     summary:
-      'Wrote coding problems and reviewed AI answers on code, math, and computer science for DataAnnotation, Outlier AI, and Amazon Mechanical Turk.',
+      'Created coding problems and checked AI-written code for instruction following, prompt understanding, test cases, and quality, for DataAnnotation, Outlier AI, and Amazon Mechanical Turk.',
     start: '2024-03',
     end: '2024-09',
     string: 'ai',
@@ -229,7 +229,7 @@ export const notes: Note[] = [
     kind: 'full-time',
     title: 'Data Labeling Analyst II',
     summary:
-      'Started in annotation, then built 10+ Python data pipelines and tools that give non-technical teams automated insights. Now I analyze vendor data for quality, and build the automated checks and reports that show vendors what to improve.',
+      'Started in annotation, creating and reviewing coding data. Then I coded databases, ETL pipelines, KPI calculations, and dashboards from scratch for non-technical teams. Now I analyze vendor data for quality, and build the automated checks and reports that show vendors what to improve.',
     start: '2024-09',
     string: 'ai',
     href: '/resume#meta',
