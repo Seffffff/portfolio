@@ -7,15 +7,14 @@
  */
 export type StringId = 'ai' | 'security' | 'quality' | 'software' | 'data' | 'school';
 
-// Top to bottom, like a tab. `open` is the MIDI note of the open string.
-// Drop C: C G C F A D, low to high.
-export const strings: { id: StringId; label: string; open: number }[] = [
-  { id: 'ai', label: 'AI Data', open: 62 },
-  { id: 'security', label: 'Security', open: 57 },
-  { id: 'quality', label: 'Quality', open: 53 },
-  { id: 'software', label: 'Software', open: 48 },
-  { id: 'data', label: 'Data', open: 43 },
-  { id: 'school', label: 'School', open: 36 },
+// Top to bottom, like a tab.
+export const strings: { id: StringId; label: string }[] = [
+  { id: 'ai', label: 'AI Data' },
+  { id: 'security', label: 'Security' },
+  { id: 'quality', label: 'Quality' },
+  { id: 'software', label: 'Software' },
+  { id: 'data', label: 'Data' },
+  { id: 'school', label: 'School' },
 ];
 
 export interface Job {

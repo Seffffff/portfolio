@@ -40,8 +40,6 @@ const placed = notes.map((n, i) => {
     row,
     s: at(s),
     len: at(e) - at(s),
-    // A held note sounds at the highest fret it reaches, same as on a real neck.
-    midi: strings[row].open + Math.ceil(e),
     short,
     // Short notes are labelled to their right, unless another note follows on that string.
     flip: short && notes.some((o) => o.string === n.string && o.start > n.start),
@@ -73,7 +71,7 @@ const placed = notes.map((n, i) => {
             class:list={['note', `row-${n.row}`, { short: n.short, flip: n.flip, current: n.current }, n.kind]}
             style={`--row:${n.row}; --s:${pct(n.s)}; --len:${pct(n.len)}`}
           >
-            <a href={n.href} data-midi={n.midi} data-row={n.row} data-card={n.card} aria-describedby={`${n.card}-text`}>
+            <a href={n.href} data-row={n.row} data-card={n.card} aria-describedby={`${n.card}-text`}>
               <span class="bar" />
               <span class="tape">
                 <b>{n.org}</b>
@@ -211,13 +209,12 @@ const placed = notes.map((n, i) => {
 </style>
 
 <script>
-  import { STEP, chordTime, createRig, playNotes, type Rig } from '../scripts/rig';
+  import { phrase, pluck } from '../scripts/guitar';
 
   const button = document.querySelector<HTMLButtonElement>('[data-play]');
-  const links = [...document.querySelectorAll<HTMLAnchorElement>('.neck [data-midi]')];
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.neck [data-row]')];
   const stringEls = [...document.querySelectorAll<HTMLElement>('.neck [data-string]')];
   let audio: AudioContext | undefined;
-  let rig: Rig | undefined;
 
   function light(link: HTMLAnchorElement, ms: number) {
     const string = stringEls[Number(link.dataset.row)];
@@ -228,19 +225,19 @@ const placed = notes.map((n, i) => {
     setTimeout(() => link.classList.remove('ringing'), ms);
   }
 
-  // Nothing loads or plays until the button is pressed.
+  // Nothing plays until the button is pressed.
   button?.addEventListener('click', async () => {
     audio ??= new AudioContext();
-    rig ??= createRig(audio);
-    await audio.resume();
+    const guitar = audio;
+    await guitar.resume();
     button.disabled = true;
-    const chordAt = chordTime(links.length);
-    playNotes(rig, links.map((link) => Number(link.dataset.midi)), audio.currentTime + 0.05);
-    links.forEach((link, i) => {
-      setTimeout(() => light(link, 320), i * STEP * 1000);
-      setTimeout(() => light(link, 900), (chordAt + i * 0.035) * 1000);
+    const notes = phrase(links.length);
+    const start = guitar.currentTime + 0.05;
+    notes.forEach(({ job, midi, at, volume, strum }) => {
+      pluck(guitar, midi, start + at, volume);
+      setTimeout(() => light(links[job], strum ? 1100 : 220), at * 1000);
     });
-    setTimeout(() => (button.disabled = false), (chordAt + 1.8) * 1000);
+    setTimeout(() => (button.disabled = false), (notes[notes.length - 1].at + 1.6) * 1000);
   });
 
   // Popups: hover or keyboard focus on a mouse and keyboard, tap on a phone.
