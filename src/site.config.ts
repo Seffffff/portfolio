@@ -16,8 +16,8 @@ export const SITE = {
 
   // Home page intro. One string per paragraph; the first one is set larger.
   intro: [
-    "At Meta, I work on the data AI models learn from. I analyze what vendors send in, build automated checks that catch problems with it, and turn the results into metrics and reports that show vendors what to improve.",
-    "I started there as an annotator and the job kept growing. I've built data pipelines in Python and SQL, turned business needs into dashboards, KPIs and databases, created agentic data, and onboarded new people, tracking their progress and fixing their IT issues.",
+    "I work on the data Meta's latest AI models learn from. I analyze what vendors send in, build automated checks that catch problems with it, and turn the results into metrics and reports that show vendors what to improve.",
+    "I started there as an annotator and the job kept growing. I've built 10+ Python data pipelines and tools that give non-technical teams automated insights, and turned business needs into dashboards, KPIs, and databases. I've also created agentic data for those same models and onboarded new people, tracking their training progress, fixing IT issues, and familiarizing them with annotation workflows.",
     'Outside of work I build things that scratch my own itches: a music analysis app, a homelab on two Raspberry Pis, and lately, guitars.',
   ],
 

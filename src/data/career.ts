@@ -8,13 +8,14 @@
 export type StringId = 'ai' | 'security' | 'quality' | 'software' | 'data' | 'school';
 
 // Top to bottom, like a tab. `open` is the MIDI note of the open string.
+// Drop C: C G C F A D, low to high.
 export const strings: { id: StringId; label: string; open: number }[] = [
-  { id: 'ai', label: 'AI Data', open: 64 },
-  { id: 'security', label: 'Security', open: 59 },
-  { id: 'quality', label: 'Quality', open: 55 },
-  { id: 'software', label: 'Software', open: 50 },
-  { id: 'data', label: 'Data', open: 45 },
-  { id: 'school', label: 'School', open: 40 },
+  { id: 'ai', label: 'AI Data', open: 62 },
+  { id: 'security', label: 'Security', open: 57 },
+  { id: 'quality', label: 'Quality', open: 53 },
+  { id: 'software', label: 'Software', open: 48 },
+  { id: 'data', label: 'Data', open: 43 },
+  { id: 'school', label: 'School', open: 36 },
 ];
 
 export interface Job {
@@ -39,13 +40,15 @@ export const roles: Job[] = [
     where: 'New York, NY (Remote)',
     start: '2024-09',
     string: 'ai',
+    // Written as result first, then how: "Did X, measured by Y, by doing Z".
     bullets: [
-      "Evaluated and refined 1,500+ LLM coding responses for instruction-following, accuracy, and logical correctness, improving data quality for Meta's LLaMA models",
-      'Authored technical documentation analyzing model behavior, output validity, and API data integrity, enabling data-driven evaluation and quality tracking over time',
-      'Parsed, cleaned, and analyzed large-scale JSON model data using Python within ETL workflows to support evaluation frameworks for internal reporting and dashboards',
-      'Built Python and SQL automation scripts supporting ad-hoc analysis and recurring reporting, reducing hours of manual data review per dataset',
-      'Acted as liaison between engineering, vendors, and non-technical teams by translating business needs into queries, scripts, and repeatable data workflows',
-      'Troubleshot onboarding and data access issues for 50+ annotators, tracking progress and coordinating resolutions to maintain delivery timelines',
+      'Enabled non-technical teams to get automated insights by building 10+ Python pipelines and tools that turn their requests into data models, validation checks, and analytics',
+      'Made Excel and nested JSON data queryable in SQL by building end-to-end Python pipelines that ingest, clean, and normalize it, then load it into Hive tables for reporting',
+      'Cut manual review for 30+ reviewers down to flagged anomalies by automating checks for duplicates, missing values, malformed records, and invalid conversation logic',
+      "Improve the quality of vendor data used to train Meta's models by analyzing it, running automated checks, and reporting back to vendors on what to fix",
+      'Informed quality and staffing decisions across 10+ projects by turning operational data into handling-time, failure-rate, and calibration metrics for 50+ reviewers',
+      'Shaped vendor comparisons and workflow decisions by evaluating 1,500+ LLM coding responses and AI-agent tool-use scenarios and presenting the findings',
+      'Kept delivery on schedule by onboarding annotators, tracking their progress, and resolving access and IT issues for a group of 50+',
     ],
   },
   {
@@ -132,12 +135,14 @@ export const earlier: Job[] = [
 ];
 
 /**
- * What the fretboard shows. `what` is the short label on the neck; `title` and
- * `summary` go in the popup.
+ * What the fretboard shows. `label` is the second line on the neck (`labelSmall`
+ * replaces it on phones); `title` and `summary` go in the popup. `kind` sets the color.
  */
 export interface Note {
   org: string;
-  what: string;
+  label?: string;
+  labelSmall?: string;
+  kind: 'full-time' | 'side' | 'school';
   title: string;
   summary: string;
   start: string;
@@ -149,7 +154,8 @@ export interface Note {
 export const notes: Note[] = [
   {
     org: 'UNC Charlotte',
-    what: 'CS degree',
+    label: 'CS Degree (2019)',
+    kind: 'school',
     title: 'B.S. Computer Science',
     summary: 'Concentration in Cybersecurity, minor in Psychology.',
     // Started before 2018, so the note is already ringing when the neck begins.
@@ -160,9 +166,11 @@ export const notes: Note[] = [
   },
   {
     org: 'PMMC',
-    what: 'intern',
+    label: 'Data Analyst (Intern)',
+    labelSmall: 'Data (Intern)',
+    kind: 'side',
     title: 'Data Analyst Intern',
-    summary: 'Wrote SQL to manage, analyze and present client data, and kept the databases and reports accurate.',
+    summary: 'Wrote SQL to manage, analyze, and present client data, and kept the databases and reports accurate.',
     start: '2018-02',
     end: '2018-05',
     string: 'data',
@@ -170,9 +178,11 @@ export const notes: Note[] = [
   },
   {
     org: 'AvidXchange',
-    what: 'intern',
+    label: 'Software Development (Intern)',
+    labelSmall: 'Software (Intern)',
+    kind: 'side',
     title: 'Software Development Intern',
-    summary: 'Shipped new features, fixed defects and improved the interface for the Cashflow Management team.',
+    summary: 'Shipped new features, fixed defects, and improved the interface for the Cashflow Management team.',
     start: '2018-06',
     end: '2018-08',
     string: 'software',
@@ -180,7 +190,8 @@ export const notes: Note[] = [
   },
   {
     org: 'Enact',
-    what: 'QA analyst',
+    label: 'QA Analyst',
+    kind: 'full-time',
     title: 'Quality Assurance Analyst',
     summary:
       'Led QA for the Systems Integrations team. I wrote test plans for 75+ projects and ran 1,000+ test cases, making sure APIs and the data moving between systems were right before and during releases.',
@@ -191,7 +202,8 @@ export const notes: Note[] = [
   },
   {
     org: 'GE Aerospace',
-    what: 'remediation',
+    label: 'Remediation Engineer',
+    kind: 'full-time',
     title: 'Remediation Engineer',
     summary:
       'Fixed 1,000+ security findings across 15+ applications. I also reworked how fixes got done, which helped the team grow from 2 to 6 developers and was later adopted company-wide.',
@@ -201,11 +213,11 @@ export const notes: Note[] = [
     href: '/resume#ge-aerospace',
   },
   {
-    org: 'Freelance',
-    what: 'annotation',
+    org: 'Data Annotation (Freelance)',
+    kind: 'side',
     title: 'Data Annotator',
     summary:
-      'Wrote coding problems and reviewed AI answers on code, math and computer science for DataAnnotation, Outlier AI and Amazon Mechanical Turk.',
+      'Wrote coding problems and reviewed AI answers on code, math, and computer science for DataAnnotation, Outlier AI, and Amazon Mechanical Turk.',
     start: '2024-03',
     end: '2024-09',
     string: 'ai',
@@ -213,10 +225,11 @@ export const notes: Note[] = [
   },
   {
     org: 'Meta',
-    what: 'data pipelines',
+    label: 'Data Labeling Analyst II',
+    kind: 'full-time',
     title: 'Data Labeling Analyst II',
     summary:
-      'Started in annotation, then moved into data pipelines, dashboards and KPIs. Now I analyze vendor data for quality, and build the automated checks and reports that show vendors what to improve.',
+      'Started in annotation, then built 10+ Python data pipelines and tools that give non-technical teams automated insights. Now I analyze vendor data for quality, and build the automated checks and reports that show vendors what to improve.',
     start: '2024-09',
     string: 'ai',
     href: '/resume#meta',

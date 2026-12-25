@@ -7,7 +7,7 @@ stack: ['Docker', 'Linux', 'Raspberry Pi', 'Home Assistant', 'Jellyfin', 'Tailsc
 
 ## What it is
 
-Two Raspberry Pis [pi-nappleXpress <!-- Link to a write up on what is on pinapple xpress --> & MrPiPi <!-- Link to a write up on what is on mrpipi -->] running a self-hosted network stack in tandem: Home Assistant for automation, pi-hole for ad-blocking, ErsatzTV for media channels, Jellyfin for library management, Uptime Kuma (x2) for monitoring, and Wyoming Piper/Whisper for local voice connected to a jailbroken iPhone 12 [HomePhone]. All containerized and running smoothly on 2GB of RAM.
+Two Raspberry Pis <!-- Link to a write up on what is on pinapple xpress, and one on what is on mrpipi --> running a self-hosted network stack in tandem: Home Assistant for automation, pi-hole for ad-blocking, ErsatzTV for media channels, Jellyfin for library management, Uptime Kuma (x2) for monitoring, and Wyoming Piper/Whisper for local voice connected to a jailbroken iPhone 12 [HomePhone]. All containerized and running smoothly on 2GB of RAM.
 
 ## Why
 
