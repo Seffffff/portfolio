@@ -9,7 +9,7 @@ export type StringId = 'ai' | 'security' | 'quality' | 'software' | 'data' | 'sc
 
 // Top to bottom, like a tab. `open` is the MIDI note of the open string.
 export const strings: { id: StringId; label: string; open: number }[] = [
-  { id: 'ai', label: 'AI', open: 64 },
+  { id: 'ai', label: 'AI Data', open: 64 },
   { id: 'security', label: 'Security', open: 59 },
   { id: 'quality', label: 'Quality', open: 55 },
   { id: 'software', label: 'Software', open: 50 },
@@ -132,17 +132,95 @@ export const earlier: Job[] = [
 ];
 
 /**
- * What the fretboard shows. `start` before the first fret year means the
- * note is already ringing when the neck begins.
+ * What the fretboard shows. `what` is the short label on the neck; `title` and
+ * `summary` go in the popup.
  */
-export const notes: { org: string; what: string; start: string; end?: string; string: StringId; href: string }[] = [
-  { org: 'UNC Charlotte', what: 'CS degree', start: '2018-01', end: '2019-05', string: 'school', href: '/resume#education' },
-  { org: 'PMMC', what: 'intern', start: '2018-02', end: '2018-05', string: 'data', href: '/resume#pmmc' },
-  { org: 'AvidXchange', what: 'intern', start: '2018-06', end: '2018-08', string: 'software', href: '/resume#avidxchange' },
-  { org: 'Enact', what: 'QA analyst', start: '2019-06', end: '2021-06', string: 'quality', href: '/resume#enact' },
-  { org: 'GE Aerospace', what: 'remediation', start: '2021-09', end: '2023-10', string: 'security', href: '/resume#ge-aerospace' },
-  { org: 'Freelance', what: 'AI data', start: '2024-03', end: '2024-09', string: 'ai', href: '/resume#freelance' },
-  { org: 'Meta', what: 'data labeling', start: '2024-09', string: 'ai', href: '/resume#meta' },
+export interface Note {
+  org: string;
+  what: string;
+  title: string;
+  summary: string;
+  start: string;
+  end?: string;
+  string: StringId;
+  href: string;
+}
+
+export const notes: Note[] = [
+  {
+    org: 'UNC Charlotte',
+    what: 'CS degree',
+    title: 'B.S. Computer Science',
+    summary: 'Concentration in Cybersecurity, minor in Psychology.',
+    // Started before 2018, so the note is already ringing when the neck begins.
+    start: '2018-01',
+    end: '2019-05',
+    string: 'school',
+    href: '/resume#education',
+  },
+  {
+    org: 'PMMC',
+    what: 'intern',
+    title: 'Data Analyst Intern',
+    summary: 'Wrote SQL to manage, analyze and present client data, and kept the databases and reports accurate.',
+    start: '2018-02',
+    end: '2018-05',
+    string: 'data',
+    href: '/resume#pmmc',
+  },
+  {
+    org: 'AvidXchange',
+    what: 'intern',
+    title: 'Software Development Intern',
+    summary: 'Shipped new features, fixed defects and improved the interface for the Cashflow Management team.',
+    start: '2018-06',
+    end: '2018-08',
+    string: 'software',
+    href: '/resume#avidxchange',
+  },
+  {
+    org: 'Enact',
+    what: 'QA analyst',
+    title: 'Quality Assurance Analyst',
+    summary:
+      'Led QA for the Systems Integrations team. I wrote test plans for 75+ projects and ran 1,000+ test cases, making sure APIs and the data moving between systems were right before and during releases.',
+    start: '2019-06',
+    end: '2021-06',
+    string: 'quality',
+    href: '/resume#enact',
+  },
+  {
+    org: 'GE Aerospace',
+    what: 'remediation',
+    title: 'Remediation Engineer',
+    summary:
+      'Fixed 1,000+ security findings across 15+ applications. I also reworked how fixes got done, which helped the team grow from 2 to 6 developers and was later adopted company-wide.',
+    start: '2021-09',
+    end: '2023-10',
+    string: 'security',
+    href: '/resume#ge-aerospace',
+  },
+  {
+    org: 'Freelance',
+    what: 'annotation',
+    title: 'Data Annotator',
+    summary:
+      'Wrote coding problems and reviewed AI answers on code, math and computer science for DataAnnotation, Outlier AI and Amazon Mechanical Turk.',
+    start: '2024-03',
+    end: '2024-09',
+    string: 'ai',
+    href: '/resume#freelance',
+  },
+  {
+    org: 'Meta',
+    what: 'data pipelines',
+    title: 'Data Labeling Analyst II',
+    summary:
+      'Started in annotation, then moved into data pipelines, dashboards and KPIs. Now I analyze vendor data for quality, and build the automated checks and reports that show vendors what to improve.',
+    start: '2024-09',
+    string: 'ai',
+    href: '/resume#meta',
+  },
 ];
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];

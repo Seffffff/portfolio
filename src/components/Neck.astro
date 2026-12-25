@@ -28,13 +28,15 @@ const endOf = (ym?: string) =>
 const wires = Array.from({ length: frets + spare }, (_, i) => i + 1);
 const inlays = wires.filter((f) => [3, 5, 7, 9, 15, 17, 19, 21].includes(f));
 
-const placed = notes.map((n) => {
+const placed = notes.map((n, i) => {
   const s = startOf(n.start);
   const e = endOf(n.end);
   const row = strings.findIndex((x) => x.id === n.string);
   const short = at(e) - at(s) < 0.13;
   return {
     ...n,
+    card: `note-${i}`,
+    dates: n.string === 'school' ? 'Graduated May 2019' : when(n),
     row,
     s: at(s),
     len: at(e) - at(s),
@@ -51,8 +53,8 @@ const placed = notes.map((n) => {
 
 <section class="neck" aria-labelledby="neck-title">
   <div class="wrap neck-head">
-    <h2 id="neck-title">How I got here, on a guitar neck</h2>
-    <p>Every fret is a year and every string is a kind of work. Pick a note to read about it.</p>
+    <h2 id="neck-title">How I got here</h2>
+    <p>Every fret is a year and every string is a kind of work. Pick a note to see what I did there.</p>
     <button type="button" class="btn play" data-play>Play it</button>
   </div>
 
@@ -72,10 +74,10 @@ const placed = notes.map((n) => {
             class:list={['note', `row-${n.row}`, { short: n.short, flip: n.flip, current: n.current, long: n.long }]}
             style={`--row:${n.row}; --s:${pct(n.s)}; --len:${pct(n.len)}`}
           >
-            <a href={n.href} data-midi={n.midi} data-row={n.row}>
+            <a href={n.href} data-midi={n.midi} data-row={n.row} data-card={n.card} aria-describedby={`${n.card}-text`}>
               <span class="bar" />
               <span class="tape"><b>{n.org}</b> <span class="what">{n.what}</span></span>
-              <span class="sr">, {n.string === 'school' ? 'graduated May 2019' : when(n)}</span>
+              <span class="sr">, {n.dates}</span>
             </a>
           </li>
         ))}
@@ -88,17 +90,28 @@ const placed = notes.map((n) => {
       </div>
     </div>
   </div>
+
+  {/* One popup per note. Clicking a note still goes to the resume entry, so the
+      link in here is only for touch, where a tap opens the popup instead. */}
+  {placed.map((n) => (
+    <div class="card" id={n.card} hidden>
+      <p class="card-org">{n.org}</p>
+      <p class="card-meta">{n.title}<br />{n.dates}</p>
+      <p id={`${n.card}-text`}>{n.summary}</p>
+      <a href={n.href} tabindex="-1">See it on my resume</a>
+    </div>
+  ))}
 </section>
 
 <style>
-  .neck { margin-top: 64px; }
+  .neck { position: relative; margin-top: 64px; }
   .neck-head { display: grid; grid-template-columns: 1fr auto; gap: 6px 32px; align-items: end; }
   .neck-head h2, .neck-head p { grid-column: 1; max-width: none; text-wrap: pretty; }
   .play { grid-column: 2; grid-row: 1 / span 2; }
 
   .notes { list-style: none; margin: 0; padding: 0; }
   .note { position: absolute; }
-  .note a { position: absolute; color: inherit; text-decoration: none; }
+  .note a { position: absolute; color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
   .tape { font-size: 0.9375rem; line-height: 1.2; }
   .tape b { font-weight: 800; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -113,7 +126,11 @@ const placed = notes.map((n) => {
   .labels { position: relative; }
   .labels span { position: absolute; font-weight: 600; font-size: 0.9375rem; }
   .years span { position: absolute; font-variant-numeric: tabular-nums; }
-  .note a:hover .bar, .note a:focus-visible .bar, .note a.ringing .bar { background: var(--guard); box-shadow: inset 0 0 0 3px var(--ink); }
+  .card { position: absolute; z-index: 2; scroll-margin: 16px; width: min(350px, 100vw - 40px); padding: 16px 18px; border: 3px solid var(--ink); border-radius: 8px; background: var(--guard); font-size: 1rem; line-height: 1.5; }
+  .card-org { font-size: 1.1875rem; font-weight: 900; font-variation-settings: 'CASL' 1; line-height: 1.2; }
+  .card-meta { margin: 2px 0 10px; color: var(--ink-soft); font-size: 0.9375rem; line-height: 1.4; }
+  .card a { display: inline-block; margin-top: 10px; font-weight: 600; }
+  .note a:hover .bar, .note a:focus-visible .bar, .note a.open .bar, .note a.ringing .bar { background: var(--guard); box-shadow: inset 0 0 0 3px var(--ink); }
 
   /* ---------- wide: the neck lies flat and runs off the right edge ---------- */
   @media (min-width: 821px) {
@@ -140,7 +157,7 @@ const placed = notes.map((n) => {
     .tape { position: relative; padding-left: 15px; color: #fff; white-space: nowrap; }
     .short .tape { position: absolute; left: calc(100% + 6px); padding: 3px 9px; border-radius: 3px; background: var(--guard); color: var(--ink); }
     .flip .tape { left: auto; right: calc(100% + 6px); }
-    .note a:hover .tape, .note a:focus-visible .tape, .note a.ringing .tape { color: var(--ink); }
+    .note a:hover .tape, .note a:focus-visible .tape, .note a.open .tape, .note a.ringing .tape { color: var(--ink); }
     /* not enough room in the bar for the job title: keep the company */
     .note:not(.short) { container-type: size; }
     @container (max-width: 180px) { .what { display: none; } }
@@ -235,5 +252,81 @@ const placed = notes.map((n) => {
       setTimeout(() => light(link, 900), (chordAt + i * 0.035) * 1000);
     });
     setTimeout(() => (button.disabled = false), (chordAt + 1.4) * 1000);
+  });
+
+  // Popups: hover or keyboard focus on a mouse and keyboard, tap on a phone.
+  const neck = document.querySelector<HTMLElement>('.neck')!;
+  const cardOf = (link: HTMLAnchorElement) => document.getElementById(link.dataset.card!)!;
+  let open: HTMLAnchorElement | undefined;
+  let closing: ReturnType<typeof setTimeout> | undefined;
+  let touch = false;
+
+  function close() {
+    clearTimeout(closing);
+    if (!open) return;
+    cardOf(open).hidden = true;
+    open.classList.remove('open');
+    open = undefined;
+  }
+
+  // The short wait lets the pointer travel from the note into the popup.
+  const closeSoon = () => {
+    clearTimeout(closing);
+    closing = setTimeout(close, 160);
+  };
+
+  function show(link: HTMLAnchorElement) {
+    clearTimeout(closing);
+    if (open === link) return;
+    close();
+    open = link;
+    link.classList.add('open');
+    const card = cardOf(link);
+    card.hidden = false;
+
+    const area = neck.getBoundingClientRect();
+    const bar = link.querySelector('.bar')!.getBoundingClientRect();
+    const label = link.querySelector('.tape')!.getBoundingClientRect();
+    const margin = 20;
+    const furthest = area.width - card.offsetWidth - margin;
+    card.style.left = `${Math.max(margin, Math.min(bar.left - area.left, furthest))}px`;
+    const below = Math.max(bar.bottom, label.bottom) + 8;
+    const above = bar.top - 8 - card.offsetHeight;
+    if (touch) {
+      // The note can end below the screen, so bring its popup into view.
+      card.style.top = `${below - area.top}px`;
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      card.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
+    } else {
+      const fits = below + card.offsetHeight <= innerHeight || above < 0;
+      card.style.top = `${(fits ? below : above) - area.top}px`;
+    }
+  }
+
+  links.forEach((link) => {
+    link.addEventListener('pointerenter', (e) => e.pointerType !== 'touch' && show(link));
+    link.addEventListener('pointerleave', (e) => e.pointerType !== 'touch' && closeSoon());
+    link.addEventListener('pointerdown', (e) => (touch = e.pointerType === 'touch'));
+    link.addEventListener('focus', () => link.matches(':focus-visible') && !touch && show(link));
+    link.addEventListener('blur', closeSoon);
+    link.addEventListener('click', (e) => {
+      if (!touch || e.detail === 0) return; // mouse or Enter key: just follow the link
+      e.preventDefault();
+      if (open === link) close();
+      else show(link);
+    });
+    cardOf(link).addEventListener('pointerenter', () => clearTimeout(closing));
+    cardOf(link).addEventListener('pointerleave', (e) => e.pointerType !== 'touch' && closeSoon());
+  });
+  document.addEventListener('keydown', (e) => e.key === 'Escape' && close());
+  document.addEventListener('pointerdown', (e) => {
+    const target = e.target as Element;
+    if (open && !target.closest('.card') && !target.closest('[data-card]')) close();
+  });
+  // Phones fire resize when the address bar slides away, so only react to width.
+  let width = innerWidth;
+  addEventListener('resize', () => {
+    if (innerWidth !== width) close();
+    width = innerWidth;
   });
 </script>
